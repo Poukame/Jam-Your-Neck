@@ -8,17 +8,11 @@ function StartMetronomeBtn() {
 
 	return (
 		<Button
-			leftIcon={
-				isPlaying ? (
-					<Icon icon='akar-icons:pause' />
-				) : (
-					<Icon icon='akar-icons:play' />
-				)
-			}
+			leftIcon={isPlaying ? <Icon icon='akar-icons:pause' /> : <Icon icon='akar-icons:play' />}
 			colorScheme='blue'
 			letterSpacing='wide'
 			variant='outline'
-            mt='8'
+			mt='8'
 			onClick={() => togglePlay()}
 		>
 			{isPlaying ? 'Pause Metronome' : `Start Metronome @ ${bpm} BPM`}

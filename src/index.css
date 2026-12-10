@@ -1,0 +1,10 @@
+/* Footer written in index.html (outside React) */
+.credits {
+	padding: 0 2rem 1.5rem;
+	font-size: 0.9rem;
+	opacity: 0.75;
+}
+
+.credits a {
+	text-decoration: underline;
+}

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
 	SimpleGrid,
 	Box,
@@ -15,146 +15,93 @@ import {
 } from '@chakra-ui/react';
 import { ExternalLinkIcon, AddIcon } from '@chakra-ui/icons';
 import { Icon } from '@iconify/react';
+import type { SongDetail, SongSearchResult } from '../../netlify/lib/getsongbpm';
+
+// The GetSongBPM API key stays on the server: these Netlify Functions call the API on our behalf.
+const SEARCH_URL = '/.netlify/functions/song-search';
+const DETAIL_URL = '/.netlify/functions/song-detail';
+
+type SearchState =
+	| { status: 'idle' }
+	| { status: 'loading' }
+	| { status: 'error' }
+	| { status: 'success'; results: SongSearchResult[] };
+
+type DetailState =
+	{ status: 'idle' } | { status: 'loading' } | { status: 'error' } | { status: 'success'; song: SongDetail };
+
+async function getJson<T>(url: string, signal: AbortSignal): Promise<T> {
+	const res = await fetch(url, { signal });
+	if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+	return (await res.json()) as T;
+}
+
+function isAbort(error: unknown) {
+	return error instanceof DOMException && error.name === 'AbortError';
+}
 
 export default function SongSearch() {
-	const key = import.meta.env.VITE_SONG_KEY_URI;
-
-	const [songResult, setSongResult] = useState<any>([]);
-	const [songResultHTML, setSongResultHTML] = useState<any>([]);
 	const [searchQuery, setSearchQuery] = useState('');
-	const [isError, setIsError] = useState(false);
-	const [toggleSearch, setToggleSearch] = useState(false);
-	const [isWaiting, setIsWaiting] = useState(false);
-	const [displayRoot, setDisplayRoot] = useState({
-		display: false,
-		rootKey: '',
-		BPM: 0,
-		artist: '',
-		title: '',
-		searchString: '',
-	});
+	const [search, setSearch] = useState<SearchState>({ status: 'idle' });
+	const [detail, setDetail] = useState<DetailState>({ status: 'idle' });
 
-	const { title, artist, BPM, rootKey, searchString } = displayRoot;
-	const handleChange = (event: React.ChangeEvent<HTMLInputElement>) =>
-		setSearchQuery(event.target.value);
+	// Only the latest request counts: a new search or click cancels the previous one.
+	const searchRequest = useRef<AbortController | null>(null);
+	const detailRequest = useRef<AbortController | null>(null);
 
-	function handleSubmit(event: React.BaseSyntheticEvent): void {
-		event.preventDefault();
-
-		if (
-			searchQuery !== null &&
-			searchQuery !== '' &&
-			searchQuery.trim() !== '' &&
-			!/^[\W]+/gi.test(searchQuery)
-		) {
-			setDisplayRoot({ ...displayRoot, display: false });
-			setToggleSearch(!toggleSearch);
-		}
-	}
-
-	function handleClick(e: React.BaseSyntheticEvent, ID: string): void {
-		e.preventDefault;
-		fetchRootKey(ID);
-	}
-
-	async function fetchRootKey(ID: string) {
-		setIsError(false);
-		if (searchQuery !== '')
-			try {
-				const url = `https://api.getsongbpm.com/song/?api_key=${key}&id=${ID}`;
-				const res = await fetch(url);
-				const data = await res.json();
-				setDisplayRoot({
-					display: true,
-					rootKey: data.song.key_of,
-					BPM: data.song.tempo,
-					artist: data.song.artist.name,
-					title: data.song.title,
-					searchString: (data.song.artist.name + ' ' + data.song.title).replaceAll(' ', '+'),
-				});
-			} catch (error) {
-				setIsError(true);
-			}
-	}
-
-	useEffect(() => {
-		if (searchQuery !== '') {
-			async function fetchSong() {
-				if (searchQuery.length > 0 || searchQuery !== null) setIsError(false);
-				setIsWaiting(true);
-				try {
-					const url = `https://api.getsongbpm.com/search/?api_key=${key}&limit=12&type=song&lookup=${searchQuery}`;
-					const res = await fetch(url);
-					const data = await res.json();
-					setSongResult(data.search);
-					setIsWaiting(false);
-				} catch (error) {
-					setIsWaiting(false);
-					setIsError(true);
-				}
-			}
-			fetchSong();
-		}
-	}, [toggleSearch]);
-
-	useEffect(() => {
-		if (songResult && songResult.length > 0) {
-			setSongResultHTML(
-				songResult.map((el: any) => {
-					return (
-						<Box
-							cursor='pointer'
-							borderRadius='8'
-							border='2px solid'
-							borderColor='orange.200'
-							overflow='hidden'
-							key={el.id}
-							onClick={(e: React.BaseSyntheticEvent) => handleClick(e, el.id)}
-						>
-							<Flex
-								alignItems='center'
-								gap='4'
-								justifyContent='center'
-								flexWrap={{ base: 'wrap', md: 'wrap', lg: 'nowrap' }}
-							>
-								{el.artist.img ? (
-									<Image src={el.artist.img} alt='Artist Cover' boxSize='80px' />
-								) : (
-									<Icon icon='emojione:bust-in-silhouette' width='80' />
-								)}
-								<Box mr='auto' p='2'>
-									<b>Artist:</b> {el.artist.name}
-									<br />
-									<b>Title:</b> {el.title}
-								</Box>
-								<AddIcon mr='4' display={{ base: 'none', md: 'none', lg: 'block' }} />
-							</Flex>
-						</Box>
-					);
-				})
-			);
-		}
-	}, [songResult]);
-
-	const rootKeyandSearchHTML = (
-		<Text p='4' my='4' borderRadius='8' bgColor='orange.400' fontSize='xl'>
-			{rootKey !== 'm'
-				? `'${title}' by ${artist} is played in the key of ${rootKey} at ${BPM} BPM. `
-				: `Sorry, the key of this song hasn't been found. `}
-
-			<Link
-				href={`https://www.youtube.com/results?search_query=${searchString}`}
-				isExternal
-				textDecoration='underline'
-			>
-				Listen to it on YouTube <ExternalLinkIcon mx='2px' />
-			</Link>
-		</Text>
+	useEffect(
+		() => () => {
+			searchRequest.current?.abort();
+			detailRequest.current?.abort();
+		},
+		[],
 	);
+
+	async function handleSubmit(event: React.SyntheticEvent) {
+		event.preventDefault();
+		const query = searchQuery.trim();
+		if (query === '') return;
+
+		searchRequest.current?.abort();
+		detailRequest.current?.abort();
+		const controller = new AbortController();
+		searchRequest.current = controller;
+
+		setDetail({ status: 'idle' });
+		setSearch({ status: 'loading' });
+		try {
+			const { results } = await getJson<{ results: SongSearchResult[] }>(
+				`${SEARCH_URL}?q=${encodeURIComponent(query)}`,
+				controller.signal,
+			);
+			setSearch({ status: 'success', results });
+		} catch (error) {
+			if (!isAbort(error)) setSearch({ status: 'error' });
+		}
+	}
+
+	async function handleSelectSong(id: string) {
+		detailRequest.current?.abort();
+		const controller = new AbortController();
+		detailRequest.current = controller;
+
+		setDetail({ status: 'loading' });
+		try {
+			const { song } = await getJson<{ song: SongDetail }>(
+				`${DETAIL_URL}?id=${encodeURIComponent(id)}`,
+				controller.signal,
+			);
+			setDetail({ status: 'success', song });
+		} catch (error) {
+			if (!isAbort(error)) setDetail({ status: 'error' });
+		}
+	}
+
+	const isError = search.status === 'error' || detail.status === 'error';
 
 	return (
 		<>
-			<form onSubmit={(e) => handleSubmit(e)}>
+			<form onSubmit={handleSubmit}>
 				<InputGroup mb='4'>
 					<InputLeftElement
 						bottom='0'
@@ -164,10 +111,11 @@ export default function SongSearch() {
 					/>
 					<Input
 						value={searchQuery}
-						onChange={handleChange}
+						onChange={(event) => setSearchQuery(event.target.value)}
 						placeholder='Type a song name here'
 						size='lg'
 						type='text'
+						maxLength={100}
 						required
 					/>
 					<InputRightElement
@@ -175,30 +123,90 @@ export default function SongSearch() {
 						width='fit-content'
 						height='100%'
 						children={
-							<Button
-								isDisabled={searchQuery !== '' && searchQuery !== null ? false : true}
-								onClick={(e) => handleSubmit(e)}
-							>
+							<Button type='submit' isDisabled={searchQuery.trim() === ''}>
 								Search
 							</Button>
 						}
 					/>
 				</InputGroup>
 			</form>
+
 			{isError && (
 				<Text p='4' my='4' borderRadius='8' bgColor='red' fontSize='xl'>
 					Sorry 😕, an error occured while connecting to the database. Please try again.
 				</Text>
 			)}
-			{displayRoot.display && rootKeyandSearchHTML}
+
+			{detail.status === 'success' && <SongKey song={detail.song} />}
+
+			{search.status === 'success' && search.results.length === 0 && (
+				<Text fontSize='xl'>No song found. Try another spelling or add the artist's name.</Text>
+			)}
 
 			<SimpleGrid columns={3} spacing='4'>
-				{isWaiting ? (
+				{search.status === 'loading' && (
 					<Spinner thickness='4px' speed='0.65s' emptyColor='gray.200' color='blue.500' size='xl' />
-				) : (
-					songResultHTML
 				)}
+				{search.status === 'success' &&
+					search.results.map((song) => (
+						<SongCard key={song.id} song={song} onSelect={() => void handleSelectSong(song.id)} />
+					))}
 			</SimpleGrid>
 		</>
+	);
+}
+
+function SongCard({ song, onSelect }: { song: SongSearchResult; onSelect: () => void }) {
+	return (
+		<Box
+			as='button'
+			type='button'
+			textAlign='left'
+			cursor='pointer'
+			borderRadius='8'
+			border='2px solid'
+			borderColor='orange.200'
+			overflow='hidden'
+			onClick={onSelect}
+		>
+			<Flex
+				alignItems='center'
+				gap='4'
+				justifyContent='center'
+				flexWrap={{ base: 'wrap', md: 'wrap', lg: 'nowrap' }}
+			>
+				{song.artistImage ? (
+					<Image src={song.artistImage} alt='Artist Cover' boxSize='80px' />
+				) : (
+					<Icon icon='emojione:bust-in-silhouette' width='80' />
+				)}
+				<Box mr='auto' p='2'>
+					<b>Artist:</b> {song.artist}
+					<br />
+					<b>Title:</b> {song.title}
+				</Box>
+				<AddIcon mr='4' display={{ base: 'none', md: 'none', lg: 'block' }} />
+			</Flex>
+		</Box>
+	);
+}
+
+function SongKey({ song }: { song: SongDetail }) {
+	const keyFound = song.key !== null && song.key !== 'm';
+	const youtubeQuery = encodeURIComponent(`${song.artist} ${song.title}`);
+
+	return (
+		<Text p='4' my='4' borderRadius='8' bgColor='orange.400' fontSize='xl'>
+			{keyFound
+				? `'${song.title}' by ${song.artist} is played in the key of ${song.key}${song.tempo ? ` at ${song.tempo} BPM` : ''}. `
+				: `Sorry, the key of this song hasn't been found. `}
+			<Link
+				href={`https://www.youtube.com/results?search_query=${youtubeQuery}`}
+				isExternal
+				textDecoration='underline'
+			>
+				Listen to it on YouTube <ExternalLinkIcon mx='2px' />
+			</Link>
+		</Text>
 	);
 }

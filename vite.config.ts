@@ -1,28 +1,29 @@
-import * as path from 'path';
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import { VitePWA } from "vite-plugin-pwa"
-import manifest from './manifest.json';
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
+import manifest from './manifest.json' with { type: 'json' };
+import { netlifyLocal } from './netlify/local-dev';
 
-// https://vitejs.dev/config/
+// https://vite.dev/config/
 export default defineConfig({
-  plugins: [
-    react(),
-    VitePWA({
-      manifest,
-      includeAssets: ['favicon.svg', 'favicon.ico', 'robots.txt', 'apple-touch-icon.png'],
-      //switch to "true" to enable sw on development
-      devOptions: {
-        enabled: false,
-      },
-      workbox: {
-        globPatterns: ['**/*.{js,css,html}', '**/*.{svg,png,jpg,gif}'],
-      },
-    }),
-  ],
-  resolve: {
-    alias: {
-      '@': path.resolve(__dirname, './src'),
-    },
-  },
+	plugins: [
+		react(),
+		netlifyLocal(),
+		VitePWA({
+			manifest,
+			// No "new version available" UI: the new service worker takes over right away
+			registerType: 'autoUpdate',
+			includeAssets: ['favicon.ico', 'robots.txt', 'apple-touch-icon.png'],
+			// Switch to true to enable the service worker in development
+			devOptions: {
+				enabled: false,
+			},
+			workbox: {
+				// mp3: metronome clicks, woff/woff2: Nunito font, so the app fully works offline
+				globPatterns: ['**/*.{js,css,html}', '**/*.{svg,png,jpg,gif,webp}', '**/*.{mp3,woff,woff2}'],
+				// Netlify Function calls must never get index.html instead
+				navigateFallbackDenylist: [/^\/\.netlify\//],
+			},
+		}),
+	],
 });
