@@ -40,25 +40,21 @@ export function ScaleOptions() {
 				/>
 				<HStack>
 					<Button
-						leftIcon={settings.showAllNotes ? <LuEyeOff aria-hidden /> : <LuEye aria-hidden />}
-						colorScheme='blue'
+						colorPalette='blue'
 						letterSpacing='wide'
 						variant='outline'
-						aria-pressed={settings.showAllNotes}
 						onClick={settings.toggleShowAllNotes}
 					>
+						{settings.showAllNotes ? <LuEyeOff aria-hidden /> : <LuEye aria-hidden />}
 						{settings.showAllNotes ? 'Hide' : 'Show'} All Notes
 					</Button>
 					<Button
-						leftIcon={
-							settings.showRootMarker ? <LuEyeOff aria-hidden /> : <LuEye aria-hidden color='red' />
-						}
-						colorScheme='blue'
+						colorPalette='blue'
 						letterSpacing='wide'
 						variant='outline'
-						aria-pressed={settings.showRootMarker}
 						onClick={settings.toggleRootMarker}
 					>
+						{settings.showRootMarker ? <LuEyeOff aria-hidden /> : <LuEye aria-hidden color='red' />}
 						{settings.showRootMarker ? 'Hide' : 'Show'} Root Marker
 					</Button>
 				</HStack>

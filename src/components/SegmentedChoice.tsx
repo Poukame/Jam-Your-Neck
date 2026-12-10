@@ -27,7 +27,7 @@ export function SegmentedChoice<T extends string | number>({
 		return (
 			<Button
 				key={option.value}
-				colorScheme='blue'
+				colorPalette='blue'
 				letterSpacing={wrap ? undefined : 'wider'}
 				variant={isSelected ? 'solid' : 'outline'}
 				aria-pressed={isSelected}

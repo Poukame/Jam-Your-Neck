@@ -1,20 +1,7 @@
-import { useState } from 'react';
-import {
-	Text,
-	Box,
-	Flex,
-	Tabs,
-	TabList,
-	TabPanels,
-	Tab,
-	TabPanel,
-	Alert,
-	AlertIcon,
-	AlertTitle,
-	AlertDescription,
-} from '@chakra-ui/react';
-import { keyframes } from '@emotion/react';
-import { motion } from 'framer-motion';
+import { Alert, Box, Flex, Tabs, Text } from '@chakra-ui/react';
+import type { ReactNode } from 'react';
+import { LuDices, LuInfo, LuSearch, LuSlidersVertical } from 'react-icons/lu';
+import { PiMetronome } from 'react-icons/pi';
 import { About } from './components/About';
 import { Header } from './components/Header';
 import { MetronomePanel } from './features/metronome/MetronomePanel';
@@ -22,107 +9,74 @@ import { NoteRandomizer } from './features/randomizer/NoteRandomizer';
 import { Neck } from './features/scale/Neck';
 import { ScaleOptions } from './features/scale/ScaleOptions';
 import { SongSearch } from './features/song-search/SongSearch';
-import { LuInfo, LuSearch, LuSlidersVertical, LuDices } from 'react-icons/lu';
-import { PiMetronome } from 'react-icons/pi';
+import { useHashTab } from './hooks/useHashTab';
 import { useWakeLock } from './hooks/useWakeLock';
 
-const animationKeyframes = keyframes`
-  100% { opacity: 1 }
-  75% { opacity: 0 }
-`;
+const TABS = ['options', 'randomizer', 'metronome', 'song-key', 'about'] as const;
+type TabId = (typeof TABS)[number];
 
-const animation = `${animationKeyframes} 2s infinite both;`;
+const TAB_DETAILS: Record<TabId, { label: string; icon: ReactNode; content: ReactNode; showsNeck: boolean }> = {
+	options: { label: 'Options', icon: <LuSlidersVertical />, content: <ScaleOptions />, showsNeck: true },
+	randomizer: { label: 'Note Randomizer', icon: <LuDices />, content: <NoteRandomizer />, showsNeck: true },
+	metronome: { label: 'Metronome', icon: <PiMetronome />, content: <MetronomePanel />, showsNeck: true },
+	'song-key': { label: 'Find Song Key', icon: <LuSearch />, content: <SongSearch />, showsNeck: false },
+	about: { label: 'About', icon: <LuInfo />, content: <About />, showsNeck: false },
+};
+
+const SMALL_SCREEN = '@media (max-width: 600px)';
+const LARGE_SCREEN = '@media (min-width: 601px)';
 
 function App() {
 	useWakeLock();
-	const [tabIndex, setTabIndex] = useState(0);
+	const [tab, setTab] = useHashTab(TABS, 'options');
 
 	return (
-		<Box p='4' maxW='97%' mx='auto'>
+		<Box as='main' p='4' maxW='97%' mx='auto'>
 			<Header />
-			<Tabs
-				isFitted
+			<Tabs.Root
+				value={tab}
+				onValueChange={(details) => setTab(details.value as TabId)}
 				variant='enclosed'
-				colorScheme='enclosed-colored'
+				fitted
 				mt='2'
-				onChange={(index) => setTabIndex(index)}
 			>
-				<TabList gap='4' flexWrap='wrap'>
-					<Tab color='black' _selected={{ color: 'white', bg: 'orange.300' }} bg='orange.100' flexWrap='wrap'>
-						<LuSlidersVertical aria-hidden />
-						<Text ml='10px' letterSpacing='wide'>
-							Options
-						</Text>
-					</Tab>
-
-					<Tab
-						color='black'
-						_selected={{ color: 'white', bg: 'orange.300' }}
-						bg='orange.100'
-						flexWrap='wrap'
-						alignItems='flex-end'
-					>
-						<LuDices aria-hidden />
-						<Text ml='10px' letterSpacing='wide'>
-							Note Randomizer
-						</Text>
-					</Tab>
-					<Tab
-						color='black'
-						_selected={{ color: 'white', bg: 'orange.300' }}
-						bg='orange.100'
-						flexWrap='wrap'
-						alignItems='flex-end'
-					>
-						<PiMetronome aria-hidden />
-						<Text ml='10px' letterSpacing='wide'>
-							Metronome
-						</Text>
-					</Tab>
-					<Tab color='black' _selected={{ color: 'white', bg: 'orange.300' }} bg='orange.100' flexWrap='wrap'>
-						<LuSearch aria-hidden />
-						<Text ml='10px' letterSpacing='wide'>
-							Find Song Key
-						</Text>
-					</Tab>
-					<Tab color='black' _selected={{ color: 'white', bg: 'orange.300' }} bg='orange.100' flexWrap='wrap'>
-						<LuInfo aria-hidden />
-						<Text ml='10px' letterSpacing='wide'>
-							About
-						</Text>
-					</Tab>
-				</TabList>
-
-				<TabPanels mb='8'>
-					<TabPanel>
-						<ScaleOptions />
-					</TabPanel>
-					<TabPanel>
-						<NoteRandomizer />
-					</TabPanel>
-					<TabPanel>
-						<MetronomePanel />
-					</TabPanel>
-					<TabPanel>
-						<SongSearch />
-					</TabPanel>
-					<TabPanel>
-						<About />
-					</TabPanel>
-				</TabPanels>
-			</Tabs>
-			<Flex direction='column' gap='6'>
-				{tabIndex !== 3 && tabIndex !== 4 && (
-					<Flex direction='column' gap='6' sx={{ '@media (max-width: 600px)': { display: 'none' } }}>
-						<Neck />
-					</Flex>
-				)}
-				<Alert status='error' sx={{ '@media (min-width: 601px)': { display: 'none' } }}>
-					<AlertIcon as={motion.div} animation={animation} />
-					<AlertTitle>The screen is a bit small!</AlertTitle>
-					<AlertDescription>Please use your phone in landscape to view the guitar neck</AlertDescription>
-				</Alert>
-			</Flex>
+				<Tabs.List gap='4' flexWrap='wrap' bg='transparent' p='0'>
+					{TABS.map((id) => (
+						<Tabs.Trigger
+							key={id}
+							value={id}
+							minW='fit-content'
+							gap='2'
+							letterSpacing='wide'
+							color='black'
+							bg='orange.100'
+							_selected={{ bg: 'orange.300', fontWeight: '700', color: 'black' }}
+						>
+							<Box as='span' aria-hidden fontSize='1.3em'>
+								{TAB_DETAILS[id].icon}
+							</Box>
+							<Text as='span'>{TAB_DETAILS[id].label}</Text>
+						</Tabs.Trigger>
+					))}
+				</Tabs.List>
+				{TABS.map((id) => (
+					<Tabs.Content key={id} value={id} mb='8' px='4'>
+						{TAB_DETAILS[id].content}
+					</Tabs.Content>
+				))}
+			</Tabs.Root>
+			{TAB_DETAILS[tab].showsNeck && (
+				<Flex direction='column' gap='6' css={{ [SMALL_SCREEN]: { display: 'none' } }}>
+					<Neck />
+				</Flex>
+			)}
+			<Alert.Root status='error' css={{ [LARGE_SCREEN]: { display: 'none' } }}>
+				<Alert.Indicator animation='pulse' />
+				<Alert.Content>
+					<Alert.Title>The screen is a bit small!</Alert.Title>
+					<Alert.Description>Please use your phone in landscape to view the guitar neck</Alert.Description>
+				</Alert.Content>
+			</Alert.Root>
 		</Box>
 	);
 }

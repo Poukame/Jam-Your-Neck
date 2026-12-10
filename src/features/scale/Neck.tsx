@@ -12,18 +12,25 @@ const noteCircleProps = {
 	fontSize: { base: '0.6rem', md: '0.8rem', lg: '1rem' },
 	p: { base: '1', md: '2', lg: '4' },
 	textAlign: 'center',
-	borderRadius: '100',
-	transform: 'auto',
-	translateY: { base: '-0.5rem', md: '-0.7rem', lg: '-0.9rem' },
+	borderRadius: 'full',
+	position: 'relative',
+	top: { base: '-0.5rem', md: '-0.7rem', lg: '-0.9rem' },
 	mx: 'auto',
 } as const;
 
 export function Neck() {
 	const { scaleType, tone, scale } = useScaleSettings();
+	const scaleName = `${scale.rootName} ${tone.toLowerCase()} ${scaleType.toLowerCase()}`;
 
 	return (
 		<>
-			<Grid templateColumns={`repeat(${FRET_COUNT}, minmax(10px, 100px))`} columnGap='0' mx='auto'>
+			<Grid
+				templateColumns={`repeat(${FRET_COUNT}, minmax(10px, 100px))`}
+				columnGap='0'
+				mx='auto'
+				role='img'
+				aria-label={`Guitar neck showing the ${scaleName} scale: ${scale.noteNames.join(', ')}`}
+			>
 				<FretNumbers />
 				{NECK.map((string, stringIndex) => (
 					<GuitarString
@@ -61,7 +68,7 @@ function GuitarString({ frets, isTop, isBottom }: { frets: PitchClass[]; isTop: 
 				h={{ base: '7', md: '9', lg: '10' }}
 				border='1px solid gray'
 				justifyContent='center'
-				sx={isBottom ? { borderBottom: 'none', borderRight: 'none', borderLeft: 'none' } : undefined}
+				css={isBottom ? { borderBottom: 'none', borderRight: 'none', borderLeft: 'none' } : undefined}
 			>
 				{isVisible && (
 					<Circle {...noteCircleProps} bgColor={isOpenString ? 'gray' : isRoot ? 'red' : 'blue.500'}>
@@ -89,7 +96,7 @@ function FretNumbers() {
 			borderBottom='1px solid gray'
 			justifyContent='center'
 		>
-			<Text transform='auto' translateY='-5px' mx='auto' textAlign='center' color='gray.500'>
+			<Text position='relative' top='-5px' mx='auto' textAlign='center' color='gray.500'>
 				{fret !== 0 ? fret : ''}
 			</Text>
 		</GridItem>
@@ -101,11 +108,10 @@ function FretDots() {
 		<GridItem key={`dot-${fret}`} w='100%' h='10' justifyContent='center'>
 			<Text
 				fontSize={{ base: 'xl', md: '2xl', lg: '3xl' }}
-				transform='auto'
-				translateY='-30px'
+				position='relative'
+				top='-30px'
 				mx='auto'
 				textAlign='center'
-				color='black.500'
 			>
 				{DOT_MARKERS.includes(fret) && (fret === 12 ? '• •' : '•')}
 			</Text>

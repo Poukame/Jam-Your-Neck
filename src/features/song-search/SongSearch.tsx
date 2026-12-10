@@ -1,17 +1,18 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
-	SimpleGrid,
+	Alert,
+	chakra,
 	Box,
+	Button,
+	Flex,
+	Icon,
 	Image,
 	Input,
 	InputGroup,
-	InputLeftElement,
-	InputRightElement,
-	Button,
+	Link,
+	SimpleGrid,
 	Spinner,
 	Text,
-	Link,
-	Flex,
 } from '@chakra-ui/react';
 import { LuExternalLink, LuPlus, LuSearch, LuUser } from 'react-icons/lu';
 import type { SongDetail, SongSearchResult } from '../../../netlify/lib/getsongbpm';
@@ -101,50 +102,49 @@ export function SongSearch() {
 	return (
 		<>
 			<form onSubmit={handleSubmit}>
-				<InputGroup mb='4'>
-					<InputLeftElement
-						bottom='0'
-						pointerEvents='none'
-						height='100%'
-						children={<LuSearch size='24' aria-hidden />}
-					/>
+				<InputGroup
+					mb='4'
+					startElement={<LuSearch size='24' aria-hidden />}
+					endElement={
+						<Button type='submit' disabled={searchQuery.trim() === ''}>
+							Search
+						</Button>
+					}
+					endElementProps={{ pe: '1' }}
+				>
 					<Input
 						value={searchQuery}
 						onChange={(event) => setSearchQuery(event.target.value)}
 						placeholder='Type a song name here'
+						aria-label='Song name'
 						size='lg'
-						type='text'
+						type='search'
 						maxLength={100}
 						required
-					/>
-					<InputRightElement
-						bottom='0'
-						width='fit-content'
-						height='100%'
-						children={
-							<Button type='submit' isDisabled={searchQuery.trim() === ''}>
-								Search
-							</Button>
-						}
 					/>
 				</InputGroup>
 			</form>
 
 			{isError && (
-				<Text p='4' my='4' borderRadius='8' bgColor='red' fontSize='xl'>
-					Sorry 😕, an error occured while connecting to the database. Please try again.
-				</Text>
+				<Alert.Root status='error' my='4'>
+					<Alert.Indicator />
+					<Alert.Title fontSize='lg'>
+						Sorry 😕, an error occured while connecting to the database. Please try again.
+					</Alert.Title>
+				</Alert.Root>
 			)}
 
 			{detail.status === 'success' && <SongKey song={detail.song} />}
 
 			{search.status === 'success' && search.results.length === 0 && (
-				<Text fontSize='xl'>No song found. Try another spelling or add the artist's name.</Text>
+				<Text fontSize='xl' role='status'>
+					No song found. Try another spelling or add the artist's name.
+				</Text>
 			)}
 
-			<SimpleGrid columns={3} spacing='4'>
+			<SimpleGrid columns={3} gap='4' aria-busy={search.status === 'loading'}>
 				{search.status === 'loading' && (
-					<Spinner thickness='4px' speed='0.65s' emptyColor='gray.200' color='blue.500' size='xl' />
+					<Spinner borderWidth='4px' color='blue.500' size='xl' aria-label='Searching' />
 				)}
 				{search.status === 'success' &&
 					search.results.map((song) => (
@@ -157,12 +157,12 @@ export function SongSearch() {
 
 function SongCard({ song, onSelect }: { song: SongSearchResult; onSelect: () => void }) {
 	return (
-		<Box
-			as='button'
+		<chakra.button
 			type='button'
+			width='100%'
 			textAlign='left'
 			cursor='pointer'
-			borderRadius='8'
+			borderRadius='lg'
 			border='2px solid'
 			borderColor='orange.200'
 			overflow='hidden'
@@ -175,18 +175,22 @@ function SongCard({ song, onSelect }: { song: SongSearchResult; onSelect: () => 
 				flexWrap={{ base: 'wrap', md: 'wrap', lg: 'nowrap' }}
 			>
 				{song.artistImage ? (
-					<Image src={song.artistImage} alt='Artist Cover' boxSize='80px' />
+					<Image src={song.artistImage} alt='' boxSize='80px' />
 				) : (
-					<Box as={LuUser} boxSize='80px' p='3' color='gray.400' aria-hidden flexShrink={0} />
+					<Icon boxSize='80px' p='3' color='gray.400' flexShrink={0} aria-hidden>
+						<LuUser />
+					</Icon>
 				)}
 				<Box mr='auto' p='2'>
 					<b>Artist:</b> {song.artist}
 					<br />
 					<b>Title:</b> {song.title}
 				</Box>
-				<Box as={LuPlus} mr='4' display={{ base: 'none', md: 'none', lg: 'block' }} aria-hidden />
+				<Icon mr='4' display={{ base: 'none', md: 'none', lg: 'block' }} aria-hidden>
+					<LuPlus />
+				</Icon>
 			</Flex>
-		</Box>
+		</chakra.button>
 	);
 }
 
@@ -195,13 +199,15 @@ function SongKey({ song }: { song: SongDetail }) {
 	const youtubeQuery = encodeURIComponent(`${song.artist} ${song.title}`);
 
 	return (
-		<Text p='4' my='4' borderRadius='8' bgColor='orange.400' fontSize='xl'>
+		<Text p='4' my='4' borderRadius='lg' bgColor='orange.400' color='black' fontSize='xl' role='status'>
 			{keyFound
 				? `'${song.title}' by ${song.artist} is played in the key of ${song.key}${song.tempo ? ` at ${song.tempo} BPM` : ''}. `
 				: `Sorry, the key of this song hasn't been found. `}
 			<Link
 				href={`https://www.youtube.com/results?search_query=${youtubeQuery}`}
-				isExternal
+				target='_blank'
+				rel='noopener noreferrer'
+				color='inherit'
 				textDecoration='underline'
 			>
 				Listen to it on YouTube <LuExternalLink aria-hidden style={{ display: 'inline', margin: '0 2px' }} />

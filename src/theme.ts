@@ -1,14 +1,14 @@
-import { extendTheme, type ThemeConfig } from '@chakra-ui/react';
+import { createSystem, defaultConfig, defineConfig } from '@chakra-ui/react';
 
-const config: ThemeConfig = {
-	initialColorMode: 'light',
-	useSystemColorMode: false,
-};
+const config = defineConfig({
+	theme: {
+		tokens: {
+			fonts: {
+				body: { value: 'Nunito, sans-serif' },
+				heading: { value: 'Nunito, sans-serif' },
+			},
+		},
+	},
+});
 
-const fonts = {
-	body: `Nunito, sans-serif`,
-};
-
-const theme = extendTheme({ config, fonts });
-
-export default theme;
+export const system = createSystem(defaultConfig, config);

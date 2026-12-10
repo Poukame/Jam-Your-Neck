@@ -5,8 +5,8 @@ import { LuExternalLink } from 'react-icons/lu';
 export function About() {
 	return (
 		<>
-			<Container fontSize='xl' ml='0' p='0' maxW='70ch'>
-				<Heading size='lg' mb='4'>
+			<Container fontSize='xl' ml='0' px='0' maxW='70ch'>
+				<Heading as='h2' size='2xl' mb='4'>
 					Why this app?
 				</Heading>
 				<Text mb='4'>
@@ -24,11 +24,16 @@ export function About() {
 				</Text>
 				<HStack my='8'>
 					<FaGithub size='30' aria-hidden />
-					<Link href='https://github.com/Poukame/Jam-Your-Neck' isExternal textDecoration='underline'>
+					<Link
+						href='https://github.com/Poukame/Jam-Your-Neck'
+						target='_blank'
+						rel='noopener noreferrer'
+						textDecoration='underline'
+					>
 						Code on GitHub <LuExternalLink aria-hidden style={{ display: 'inline', margin: '0 2px' }} />
 					</Link>
 				</HStack>
-				<Heading size='lg' mb='4'>
+				<Heading as='h2' size='2xl' mb='4'>
 					Limitations
 				</Heading>
 				<Text mb='4'>
@@ -41,15 +46,16 @@ export function About() {
 					use. Unfortunately, I can't sort the songs by popularity. If you want to find the key of a song,
 					please search it directly on GetSongBPM (link below).
 				</Text>
-				<Text mb='4'>
-					On smartphone the metronone doesn't work properly. I have no idea why 🤷. If you happen to know
-					please contact me.
-				</Text>
-				<Heading size='lg' mb='4'>
+				<Heading as='h2' size='2xl' mb='4'>
 					Credits
 				</Heading>
 				This app is fetching the songs' data from{' '}
-				<Link href='https://getsongbpm.com' isExternal textDecoration='underline'>
+				<Link
+					href='https://getsongbpm.com'
+					target='_blank'
+					rel='noopener noreferrer'
+					textDecoration='underline'
+				>
 					GetSongBPM.com <LuExternalLink aria-hidden style={{ display: 'inline', margin: '0 2px' }} />
 				</Link>{' '}
 				API. Thanks to them.

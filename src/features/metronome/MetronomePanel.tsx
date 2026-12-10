@@ -8,15 +8,7 @@ export function MetronomePanel() {
 
 	return (
 		<>
-			<NumberSlider
-				label='Tempo'
-				value={bpm}
-				min={MIN_BPM}
-				max={MAX_BPM}
-				unit='BPM'
-				inputWidth='130px'
-				onChange={setBpm}
-			/>
+			<NumberSlider label='Tempo' value={bpm} min={MIN_BPM} max={MAX_BPM} unit='BPM' onChange={setBpm} />
 			<StartMetronomeButton />
 		</>
 	);
