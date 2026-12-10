@@ -3,7 +3,7 @@ import { MdLightMode, MdModeNight } from 'react-icons/md';
 import { Icon } from '@iconify/react';
 import { useInstallPrompt } from '../hooks/useInstallPrompt';
 
-export default function Header() {
+export function Header() {
 	const { colorMode, toggleColorMode } = useColorMode();
 	const { canInstall, promptInstall } = useInstallPrompt();
 

@@ -15,7 +15,7 @@ import {
 } from '@chakra-ui/react';
 import { ExternalLinkIcon, AddIcon } from '@chakra-ui/icons';
 import { Icon } from '@iconify/react';
-import type { SongDetail, SongSearchResult } from '../../netlify/lib/getsongbpm';
+import type { SongDetail, SongSearchResult } from '../../../netlify/lib/getsongbpm';
 
 // The GetSongBPM API key stays on the server: these Netlify Functions call the API on our behalf.
 const SEARCH_URL = '/.netlify/functions/song-search';
@@ -40,7 +40,7 @@ function isAbort(error: unknown) {
 	return error instanceof DOMException && error.name === 'AbortError';
 }
 
-export default function SongSearch() {
+export function SongSearch() {
 	const [searchQuery, setSearchQuery] = useState('');
 	const [search, setSearch] = useState<SearchState>({ status: 'idle' });
 	const [detail, setDetail] = useState<DetailState>({ status: 'idle' });

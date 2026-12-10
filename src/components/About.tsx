@@ -1,9 +1,8 @@
-import React from 'react';
 import { Text, HStack, Heading, Link, Container } from '@chakra-ui/react';
 import { ExternalLinkIcon } from '@chakra-ui/icons';
 import { Icon } from '@iconify/react';
 
-export default function About() {
+export function About() {
 	return (
 		<>
 			<Container fontSize='xl' ml='0' p='0' maxW='70ch'>

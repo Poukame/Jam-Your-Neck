@@ -3,7 +3,6 @@ import {
 	Text,
 	Box,
 	Flex,
-	HStack,
 	Tabs,
 	TabList,
 	TabPanels,
@@ -16,18 +15,13 @@ import {
 } from '@chakra-ui/react';
 import { keyframes } from '@emotion/react';
 import { motion } from 'framer-motion';
-import AppHeader from './Components/Header';
-import RootNoteOption from './Components/RootNoteOption';
-import ToneOption from './Components/ToneOption';
-import ScaleTypeOption from './Components/ScaleTypeOption';
-import Neck from './Components/Neck';
-import NotationOption from './Components/NotationOption';
-import ShowAllNotesOption from './Components/ShowAllNotesOption';
-import RootMarkerOption from './Components/RootMarkerOption';
-import SongSearch from './Components/SongSearch';
-import About from './Components/About';
-import NoteRandomizer from './Components/NoteRandomizer';
-import Metronome from './Components/Metronome';
+import { About } from './components/About';
+import { Header } from './components/Header';
+import { MetronomePanel } from './features/metronome/MetronomePanel';
+import { NoteRandomizer } from './features/randomizer/NoteRandomizer';
+import { Neck } from './features/scale/Neck';
+import { ScaleOptions } from './features/scale/ScaleOptions';
+import { SongSearch } from './features/song-search/SongSearch';
 import { Icon } from '@iconify/react';
 import { useWakeLock } from './hooks/useWakeLock';
 
@@ -44,7 +38,7 @@ function App() {
 
 	return (
 		<Box p='4' maxW='97%' mx='auto'>
-			<AppHeader />
+			<Header />
 			<Tabs
 				isFitted
 				variant='enclosed'
@@ -100,28 +94,13 @@ function App() {
 
 				<TabPanels mb='8'>
 					<TabPanel>
-						<RootNoteOption />
-						<Flex
-							gap='8'
-							rowGap={{ base: '2', md: '4', lg: '8' }}
-							mb='8'
-							alignItems='flex-end'
-							flexWrap='wrap'
-						>
-							<ScaleTypeOption />
-							<ToneOption />
-							<NotationOption />
-							<HStack>
-								<ShowAllNotesOption />
-								<RootMarkerOption />
-							</HStack>
-						</Flex>
+						<ScaleOptions />
 					</TabPanel>
 					<TabPanel>
 						<NoteRandomizer />
 					</TabPanel>
 					<TabPanel>
-						<Metronome />
+						<MetronomePanel />
 					</TabPanel>
 					<TabPanel>
 						<SongSearch />

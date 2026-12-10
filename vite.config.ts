@@ -6,6 +6,11 @@ import { netlifyLocal } from './netlify/local-dev';
 
 // https://vite.dev/config/
 export default defineConfig({
+	build: {
+		// Keep the metronome sounds as separate files: the Web Audio metronome fetches them,
+		// and the CSP (public/_headers) does not allow fetching inlined data: URLs.
+		assetsInlineLimit: (file) => (file.endsWith('.mp3') ? false : undefined),
+	},
 	plugins: [
 		react(),
 		netlifyLocal(),
