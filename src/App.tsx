@@ -13,8 +13,8 @@ import {
 	AlertIcon,
 	AlertTitle,
 	AlertDescription,
-	keyframes,
 } from '@chakra-ui/react';
+import { keyframes } from '@emotion/react';
 import { motion } from 'framer-motion';
 import AppHeader from './Components/Header';
 import RootNoteOption from './Components/RootNoteOption';

@@ -1,28 +1,25 @@
-import * as path from 'path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
-import manifest from './manifest.json';
+import manifest from './manifest.json' with { type: 'json' };
 
-// https://vitejs.dev/config/
+// https://vite.dev/config/
 export default defineConfig({
 	plugins: [
 		react(),
 		VitePWA({
 			manifest,
+			// Pas d'interface « nouvelle version disponible » : le nouveau service worker s'active tout de suite
+			registerType: 'autoUpdate',
 			includeAssets: ['favicon.ico', 'robots.txt', 'apple-touch-icon.png'],
-			//switch to "true" to enable sw on development
+			// Passer à true pour activer le service worker en développement
 			devOptions: {
 				enabled: false,
 			},
 			workbox: {
-				globPatterns: ['**/*.{js,css,html}', '**/*.{svg,png,jpg,gif}'],
+				// mp3 : sons du métronome, woff/woff2 : police Nunito, pour que l'app marche hors ligne
+				globPatterns: ['**/*.{js,css,html}', '**/*.{svg,png,jpg,gif,webp}', '**/*.{mp3,woff,woff2}'],
 			},
 		}),
 	],
-	resolve: {
-		alias: {
-			'@': path.resolve(__dirname, './src'),
-		},
-	},
 });

@@ -224,7 +224,7 @@ function ContextProvider({ children }: WithChildren) {
 
 	/// Metronome option
 
-	const timerID: any = useRef<NodeJS.Timer>();
+	const timerID = useRef<ReturnType<typeof setInterval>>(undefined);
 
 	const [bpm, setBpm] = useState(90);
 	const [isPlaying, setIsPlaying] = useState(false);
