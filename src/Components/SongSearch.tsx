@@ -53,7 +53,7 @@ export default function SongSearch() {
 	}
 
 	function handleClick(e: React.BaseSyntheticEvent, ID: string): void {
-		e.preventDefault;
+		e.preventDefault();
 		fetchRootKey(ID);
 	}
 
@@ -72,7 +72,7 @@ export default function SongSearch() {
 					title: data.song.title,
 					searchString: (data.song.artist.name + ' ' + data.song.title).replaceAll(' ', '+'),
 				});
-			} catch (error) {
+			} catch {
 				setIsError(true);
 			}
 	}
@@ -88,7 +88,7 @@ export default function SongSearch() {
 					const data = await res.json();
 					setSongResult(data.search);
 					setIsWaiting(false);
-				} catch (error) {
+				} catch {
 					setIsWaiting(false);
 					setIsError(true);
 				}

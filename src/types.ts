@@ -2,7 +2,7 @@
 export interface IPropsNotePerChord {stringNb: number}
 export interface IPropsNeckMarker {stringNb: number, position: string}
 export interface IPropsHeader {windowWidth: number}
-export type WithChildren<T = {}> = T & { children?: React.ReactNode };
+export type WithChildren<T = object> = T & { children?: React.ReactNode };
 
 //Variables
 export type notation = 'Sharp' | 'Flat'
@@ -18,8 +18,8 @@ export type calculatedOrAll = 'all' | 'calculated'
 export type duplicateOrNot = 'noDuplicate' | 'allowDuplicate'
 
 export interface notationArray {
-        notation: string,
-        isSelected: boolean,
-}[]
+	notation: string;
+	isSelected: boolean;
+}
 
 

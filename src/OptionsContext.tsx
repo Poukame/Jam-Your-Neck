@@ -9,19 +9,19 @@ import {
 	chordsSharp,
 	stepsCalc,
 	generateRandomNotes,
-} from './assets/scale-function.js';
+} from './assets/scale-function';
 import { notation, tone, rootNote, scaleType, calculatedOrAll, duplicateOrNot, WithChildren } from './types';
 
 const initialValue = {
 	rootNote: [{ note: 'C', isSelected: true }],
-	handleClickRootNote: (note: string, isSelected: boolean) => {},
+	handleClickRootNote: (_note: string, _isSelected: boolean) => {},
 	scaleType: [{ type: 'Pentatonic', isSelected: true }],
-	handleClickScaleType: (type: string, isSelected: boolean) => {},
+	handleClickScaleType: (_type: string, _isSelected: boolean) => {},
 	tone: [{ tone: 'Minor', isSelected: true }],
-	handleClickTone: (tone: string, isSelected: boolean) => {},
+	handleClickTone: (_tone: string, _isSelected: boolean) => {},
 	calculatedScale: [''],
 	notation: [{ notation: '', isSelected: true }],
-	handleClickNotation: (notation: string, isSelected: boolean) => {},
+	handleClickNotation: (_notation: string, _isSelected: boolean) => {},
 	selectedNotation: '' as notation,
 	handleClickShowAllNotes: () => {},
 	showAll: false,
@@ -32,14 +32,14 @@ const initialValue = {
 	selectedTone: '' as tone,
 	scaleIntervals: '',
 	nbNotes: 5,
-	handleNbRndNotes: (value: number) => {},
+	handleNbRndNotes: (_value: number) => {},
 	allOrCalculated: '',
 	setAllOrCalculated: (() => {}) as Dispatch<SetStateAction<calculatedOrAll>>,
 	duplicateOrNot: '',
 	setDuplicateOrNot: (() => {}) as Dispatch<SetStateAction<duplicateOrNot>>,
 	generatedRandomNotes: [''],
 	handleRefresh: () => {},
-	handleBPM: (value: number) => {},
+	handleBPM: (_value: number) => {},
 	bpm: 0,
 	isPlaying: false,
 	setIsPlaying: (() => {}) as Dispatch<SetStateAction<boolean>>,
@@ -88,7 +88,7 @@ function ContextProvider({ children }: WithChildren) {
 	const [notation, setNotation] = useState(initialNotation);
 
 	function handleClickNotation(notation: string, isSelected: boolean) {
-		!isSelected &&
+		if (!isSelected) {
 			setNotation((el) => {
 				return el.map((el) => {
 					return el.notation === notation
@@ -102,11 +102,13 @@ function ContextProvider({ children }: WithChildren) {
 						  };
 				});
 			});
+		}
 
-		!isSelected &&
+		if (!isSelected) {
 			setNOTES((prev) =>
 				prev[1] === chordsSharp[1] ? chordsFlat.slice(0, 12) : chordsSharp.slice(0, 12)
 			);
+		}
 	}
 
 	useEffect(() => {
@@ -132,7 +134,7 @@ function ContextProvider({ children }: WithChildren) {
 	const [rootNote, setRootNote] = useState(initialStateRootNote);
 
 	function handleClickRootNote(note: string, isSelected: boolean): void {
-		!isSelected &&
+		if (!isSelected) {
 			setRootNote((el) => {
 				return el.map((el) => {
 					return el.note === note
@@ -146,6 +148,7 @@ function ContextProvider({ children }: WithChildren) {
 						  };
 				});
 			});
+		}
 	}
 
 	////// SCALE TYPE
@@ -163,7 +166,7 @@ function ContextProvider({ children }: WithChildren) {
 	const [scaleType, setScaleType] = useState(initialStateScaleType);
 
 	function handleClickScaleType(type: string, isSelected: boolean) {
-		!isSelected &&
+		if (!isSelected) {
 			setScaleType((el) => {
 				return el.map((el) => {
 					return el.type === type
@@ -177,6 +180,7 @@ function ContextProvider({ children }: WithChildren) {
 						  };
 				});
 			});
+		}
 	}
 
 	///// TONE
@@ -194,7 +198,7 @@ function ContextProvider({ children }: WithChildren) {
 	const [tone, setTone] = useState(initialStateTone);
 
 	function handleClickTone(tone: string, isSelected: boolean) {
-		!isSelected &&
+		if (!isSelected) {
 			setTone((el) => {
 				return el.map((el) => {
 					return el.tone === tone
@@ -208,6 +212,7 @@ function ContextProvider({ children }: WithChildren) {
 						  };
 				});
 			});
+		}
 	}
 
 	/// Randomizer Options
@@ -227,7 +232,7 @@ function ContextProvider({ children }: WithChildren) {
 	const [isPlaying, setIsPlaying] = useState(false);
 
 	let count = 0;
-	let beatsPerMeasure = 4;
+	const beatsPerMeasure = 4;
 
 	function handleBPM(value: number) {
 		if (isPlaying) {

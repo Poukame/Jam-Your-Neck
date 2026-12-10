@@ -49,7 +49,7 @@ function calcScale(scaleType:number[], chordsType:string[], rootNote:rootNote):s
 
 
 function generateRandomNotes(nbNotes:number, allOrCalculated:string, duplicateOrNot:string, selectedNotation:notation, calculatedScale:string[]) {
-	let array = []
+	let array: string[];
 
 	if(allOrCalculated === 'all') {
 		array = (selectedNotation === 'Sharp') ? chordsSharp : chordsFlat
@@ -59,7 +59,7 @@ function generateRandomNotes(nbNotes:number, allOrCalculated:string, duplicateOr
 	
 	const notesArray = new Array(...array).slice(0, 12)
 
-    let result = []
+	const result = []
 	
 	if(duplicateOrNot === 'noDuplicate') {
 		

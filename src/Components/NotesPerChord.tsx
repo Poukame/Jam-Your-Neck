@@ -11,15 +11,13 @@ export default function NotesPerChord({ stringNb }:IPropsNotePerChord) {
 	const sharpOrFlatScale =
 		selectedNotation === 'Sharp' ? allNeckNotes[stringNb].Sharp : allNeckNotes[stringNb].Flat;
 
-	let styleBottomNeck = {};
-
 	function isBottom() {
 		if (stringNb === 5) {
-			return (styleBottomNeck = {
+			return {
 				borderBottom: 'none',
 				borderRight: 'none',
 				borderLeft: 'none',
-			});
+			};
 		}
 	}
 
