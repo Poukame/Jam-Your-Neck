@@ -28,7 +28,7 @@ This app allows you to get the notes on the neck in a couple of clicks. It helpe
 
 If you use the app on your smartphone, use it in landscape mode. The guitar neck can't be wrapped, I've done my best to make it useable down to 600px width, which should accommodate most nowadays phones.
 
-When searching for a song, you might not always get the result you want. This is due to the API I use. Unfortunately, I can't sort the songs by popularity. If you want to find the key of a song, please use the link below to GetSongKey.
+When searching for a song, you might not always get the result you want. This is due to the API I use. Unfortunately, I can't sort the songs by popularity. If you want to find the key of a song, please search it directly on GetSongBPM (link below).
 
 ## Source Code
 
@@ -43,4 +43,4 @@ Built using:
 
 ## Credits
 
-This app is fetching the songs' data from [GetSongKey.com](https://getsongkey.com/) API . Thanks to them.
+This app is fetching the songs' data from the [GetSongBPM.com](https://getsongbpm.com) API. Thanks to them.

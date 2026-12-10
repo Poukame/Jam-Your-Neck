@@ -40,7 +40,7 @@ export default function About() {
 				<Text mb='4'>
 					When searching for a song, you might not always get the result you want. This is due to the API I
 					use. Unfortunately, I can't sort the songs by popularity. If you want to find the key of a song,
-					please use the link below to GetSongKey.
+					please search it directly on GetSongBPM (link below).
 				</Text>
 				<Text mb='4'>
 					On smartphone the metronone doesn't work properly. I have no idea why 🤷. If you happen to know
@@ -50,10 +50,10 @@ export default function About() {
 					Credits
 				</Heading>
 				This app is fetching the songs' data from{' '}
-				<Link href='https://getsongkey.com/' isExternal textDecoration='underline'>
-					GetSongKey.com <ExternalLinkIcon mx='2px' />
+				<Link href='https://getsongbpm.com' isExternal textDecoration='underline'>
+					GetSongBPM.com <ExternalLinkIcon mx='2px' />
 				</Link>{' '}
-				API . Thanks to them.
+				API. Thanks to them.
 			</Container>
 		</>
 	);
