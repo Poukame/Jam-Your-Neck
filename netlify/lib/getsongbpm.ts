@@ -3,7 +3,8 @@
  * Runs only in Netlify Functions (and in the local Vite server): the API key never reaches the browser.
  */
 
-const API_URL = 'https://api.getsongbpm.com';
+// Moved from api.getsongbpm.com in API v1.2 (2024-09-25), see https://getsongbpm.com/api
+const API_URL = 'https://api.getsong.co';
 const MAX_QUERY_LENGTH = 100;
 const SONG_ID_PATTERN = /^[A-Za-z0-9]{1,32}$/;
 

@@ -34,7 +34,7 @@ describe('handleSearch', () => {
 			],
 		});
 		const url = calledUrl(fetchFn);
-		expect(url.origin + url.pathname).toBe('https://api.getsongbpm.com/search/');
+		expect(url.origin + url.pathname).toBe('https://api.getsong.co/search/');
 		expect(url.searchParams.get('api_key')).toBe(KEY);
 		expect(url.searchParams.get('lookup')).toBe('hotel & california');
 		expect(url.searchParams.get('type')).toBe('song');
