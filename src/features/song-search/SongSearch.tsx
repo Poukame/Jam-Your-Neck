@@ -13,8 +13,7 @@ import {
 	Link,
 	Flex,
 } from '@chakra-ui/react';
-import { ExternalLinkIcon, AddIcon } from '@chakra-ui/icons';
-import { Icon } from '@iconify/react';
+import { LuExternalLink, LuPlus, LuSearch, LuUser } from 'react-icons/lu';
 import type { SongDetail, SongSearchResult } from '../../../netlify/lib/getsongbpm';
 
 // The GetSongBPM API key stays on the server: these Netlify Functions call the API on our behalf.
@@ -107,7 +106,7 @@ export function SongSearch() {
 						bottom='0'
 						pointerEvents='none'
 						height='100%'
-						children={<Icon icon='carbon:search' width='30' />}
+						children={<LuSearch size='24' aria-hidden />}
 					/>
 					<Input
 						value={searchQuery}
@@ -178,14 +177,14 @@ function SongCard({ song, onSelect }: { song: SongSearchResult; onSelect: () => 
 				{song.artistImage ? (
 					<Image src={song.artistImage} alt='Artist Cover' boxSize='80px' />
 				) : (
-					<Icon icon='emojione:bust-in-silhouette' width='80' />
+					<Box as={LuUser} boxSize='80px' p='3' color='gray.400' aria-hidden flexShrink={0} />
 				)}
 				<Box mr='auto' p='2'>
 					<b>Artist:</b> {song.artist}
 					<br />
 					<b>Title:</b> {song.title}
 				</Box>
-				<AddIcon mr='4' display={{ base: 'none', md: 'none', lg: 'block' }} />
+				<Box as={LuPlus} mr='4' display={{ base: 'none', md: 'none', lg: 'block' }} aria-hidden />
 			</Flex>
 		</Box>
 	);
@@ -205,7 +204,7 @@ function SongKey({ song }: { song: SongDetail }) {
 				isExternal
 				textDecoration='underline'
 			>
-				Listen to it on YouTube <ExternalLinkIcon mx='2px' />
+				Listen to it on YouTube <LuExternalLink aria-hidden style={{ display: 'inline', margin: '0 2px' }} />
 			</Link>
 		</Text>
 	);

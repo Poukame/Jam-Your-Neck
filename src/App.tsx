@@ -22,7 +22,8 @@ import { NoteRandomizer } from './features/randomizer/NoteRandomizer';
 import { Neck } from './features/scale/Neck';
 import { ScaleOptions } from './features/scale/ScaleOptions';
 import { SongSearch } from './features/song-search/SongSearch';
-import { Icon } from '@iconify/react';
+import { LuInfo, LuSearch, LuSlidersVertical, LuDices } from 'react-icons/lu';
+import { PiMetronome } from 'react-icons/pi';
 import { useWakeLock } from './hooks/useWakeLock';
 
 const animationKeyframes = keyframes`
@@ -48,7 +49,7 @@ function App() {
 			>
 				<TabList gap='4' flexWrap='wrap'>
 					<Tab color='black' _selected={{ color: 'white', bg: 'orange.300' }} bg='orange.100' flexWrap='wrap'>
-						<Icon icon='akar-icons:settings-vertical' inline={true} />
+						<LuSlidersVertical aria-hidden />
 						<Text ml='10px' letterSpacing='wide'>
 							Options
 						</Text>
@@ -61,7 +62,7 @@ function App() {
 						flexWrap='wrap'
 						alignItems='flex-end'
 					>
-						<Icon icon='fad:random-2dice' inline={true} width='35' />
+						<LuDices aria-hidden />
 						<Text ml='10px' letterSpacing='wide'>
 							Note Randomizer
 						</Text>
@@ -73,19 +74,19 @@ function App() {
 						flexWrap='wrap'
 						alignItems='flex-end'
 					>
-						<Icon icon='fad:metronome' inline={true} width='30' />
+						<PiMetronome aria-hidden />
 						<Text ml='10px' letterSpacing='wide'>
 							Metronome
 						</Text>
 					</Tab>
 					<Tab color='black' _selected={{ color: 'white', bg: 'orange.300' }} bg='orange.100' flexWrap='wrap'>
-						<Icon icon='ant-design:search-outlined' inline={true} width='25' />
+						<LuSearch aria-hidden />
 						<Text ml='10px' letterSpacing='wide'>
 							Find Song Key
 						</Text>
 					</Tab>
 					<Tab color='black' _selected={{ color: 'white', bg: 'orange.300' }} bg='orange.100' flexWrap='wrap'>
-						<Icon icon='akar-icons:info' inline={true} />
+						<LuInfo aria-hidden />
 						<Text ml='10px' letterSpacing='wide'>
 							About
 						</Text>

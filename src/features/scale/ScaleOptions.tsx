@@ -1,5 +1,5 @@
 import { Button, Flex, HStack } from '@chakra-ui/react';
-import { Icon } from '@iconify/react';
+import { LuEye, LuEyeOff } from 'react-icons/lu';
 import { SegmentedChoice } from '../../components/SegmentedChoice';
 import { NOTATIONS, SCALE_TYPES, TONES, allNoteNames } from '../../lib/music/theory';
 import { useScaleSettings } from './scaleSettings';
@@ -40,13 +40,7 @@ export function ScaleOptions() {
 				/>
 				<HStack>
 					<Button
-						leftIcon={
-							<Icon
-								icon={
-									settings.showAllNotes ? 'ant-design:eye-invisible-filled' : 'ant-design:eye-filled'
-								}
-							/>
-						}
+						leftIcon={settings.showAllNotes ? <LuEyeOff aria-hidden /> : <LuEye aria-hidden />}
 						colorScheme='blue'
 						letterSpacing='wide'
 						variant='outline'
@@ -57,11 +51,7 @@ export function ScaleOptions() {
 					</Button>
 					<Button
 						leftIcon={
-							settings.showRootMarker ? (
-								<Icon icon='ant-design:eye-invisible-filled' />
-							) : (
-								<Icon icon='ant-design:eye-filled' color='red' />
-							)
+							settings.showRootMarker ? <LuEyeOff aria-hidden /> : <LuEye aria-hidden color='red' />
 						}
 						colorScheme='blue'
 						letterSpacing='wide'

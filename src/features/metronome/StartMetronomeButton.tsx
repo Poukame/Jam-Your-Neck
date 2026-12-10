@@ -1,5 +1,5 @@
 import { Button } from '@chakra-ui/react';
-import { Icon } from '@iconify/react';
+import { LuPause, LuPlay } from 'react-icons/lu';
 import { useMetronome } from './metronome';
 
 export function StartMetronomeButton() {
@@ -7,7 +7,7 @@ export function StartMetronomeButton() {
 
 	return (
 		<Button
-			leftIcon={<Icon icon={isPlaying ? 'akar-icons:pause' : 'akar-icons:play'} />}
+			leftIcon={isPlaying ? <LuPause aria-hidden /> : <LuPlay aria-hidden />}
 			colorScheme='blue'
 			letterSpacing='wide'
 			variant='outline'

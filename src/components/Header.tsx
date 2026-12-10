@@ -1,6 +1,5 @@
-import { Text, Flex, Spacer, Switch, useColorMode, Button, Tooltip } from '@chakra-ui/react';
-import { MdLightMode, MdModeNight } from 'react-icons/md';
-import { Icon } from '@iconify/react';
+import { Button, Flex, Image, Spacer, Switch, Text, Tooltip, useColorMode } from '@chakra-ui/react';
+import { LuMoon, LuSun } from 'react-icons/lu';
 import { useInstallPrompt } from '../hooks/useInstallPrompt';
 
 export function Header() {
@@ -9,7 +8,7 @@ export function Header() {
 
 	return (
 		<Flex alignItems='center' p='4'>
-			<Icon icon='fluent-emoji-flat:guitar' width='50' height='50' />
+			<Image src='/pwa-192x192.png' alt='' boxSize='50px' />
 			<Text fontSize={{ base: 'xl', md: '2xl', lg: '3xl' }} fontWeight='700' ml='4'>
 				Jam Your Neck
 			</Text>
@@ -31,7 +30,7 @@ export function Header() {
 						</Button>
 					</Tooltip>
 				)}
-				{colorMode === 'dark' ? <MdLightMode size='1.5em' /> : <MdModeNight size='1.5em' />}
+				{colorMode === 'dark' ? <LuSun size='1.5em' aria-hidden /> : <LuMoon size='1.5em' aria-hidden />}
 				<Switch
 					aria-label='Click this toggle to switch between light and dark mode'
 					size='lg'

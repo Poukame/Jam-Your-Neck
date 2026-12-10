@@ -1,6 +1,6 @@
 import { Text, HStack, Heading, Link, Container } from '@chakra-ui/react';
-import { ExternalLinkIcon } from '@chakra-ui/icons';
-import { Icon } from '@iconify/react';
+import { FaGithub } from 'react-icons/fa6';
+import { LuExternalLink } from 'react-icons/lu';
 
 export function About() {
 	return (
@@ -23,9 +23,9 @@ export function About() {
 					as the app is open. This means you can play without your screen locking!
 				</Text>
 				<HStack my='8'>
-					<Icon icon='akar-icons:github-fill' width='30' />
+					<FaGithub size='30' aria-hidden />
 					<Link href='https://github.com/Poukame/Jam-Your-Neck' isExternal textDecoration='underline'>
-						Code on GitHub <ExternalLinkIcon mx='2px' />
+						Code on GitHub <LuExternalLink aria-hidden style={{ display: 'inline', margin: '0 2px' }} />
 					</Link>
 				</HStack>
 				<Heading size='lg' mb='4'>
@@ -50,7 +50,7 @@ export function About() {
 				</Heading>
 				This app is fetching the songs' data from{' '}
 				<Link href='https://getsongbpm.com' isExternal textDecoration='underline'>
-					GetSongBPM.com <ExternalLinkIcon mx='2px' />
+					GetSongBPM.com <LuExternalLink aria-hidden style={{ display: 'inline', margin: '0 2px' }} />
 				</Link>{' '}
 				API. Thanks to them.
 			</Container>
