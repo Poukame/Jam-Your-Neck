@@ -8,11 +8,11 @@ import prettier from 'eslint-config-prettier';
 export default tseslint.config(
 	{ ignores: ['dist', 'dev-dist', 'node_modules'] },
 	{
-		files: ['**/*.{ts,tsx}'],
+		files: ['**/*.{ts,tsx,mts}'],
 		extends: [js.configs.recommended, ...tseslint.configs.recommended, prettier],
 		languageOptions: {
 			ecmaVersion: 2022,
-			globals: globals.browser,
+			globals: { ...globals.browser, ...globals.node },
 		},
 		plugins: {
 			'react-hooks': reactHooks,
