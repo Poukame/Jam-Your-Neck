@@ -1,12 +1,12 @@
 import { Text, Flex, Spacer, Switch, useColorMode, Button, Tooltip } from '@chakra-ui/react';
 import { MdLightMode, MdModeNight } from 'react-icons/md';
 import { Icon } from '@iconify/react';
-import {IPropsHeader} from '../types'
+import { IPropsHeader } from '../types';
 
-export default function Header({ windowWidth }:IPropsHeader) {
+export default function Header({ windowWidth }: IPropsHeader) {
 	const { colorMode, toggleColorMode } = useColorMode();
 
-	let deferredPrompt:any ;
+	let deferredPrompt: any;
 
 	window.addEventListener('beforeinstallprompt', (e) => {
 		deferredPrompt = e;

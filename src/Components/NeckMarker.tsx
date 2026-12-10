@@ -9,8 +9,7 @@ export default function NeckMarker({ stringNb, position }: IPropsNeckMarker) {
 	const dotMarkerPosition = [3, 5, 7, 9, 12, 15, 18, 21];
 
 	const { selectedNotation } = useContext(Context);
-	const sharpOrFlatScale =
-		selectedNotation === 'Sharp' ? allNeckNotes[stringNb].Sharp : allNeckNotes[stringNb].Flat;
+	const sharpOrFlatScale = selectedNotation === 'Sharp' ? allNeckNotes[stringNb].Sharp : allNeckNotes[stringNb].Flat;
 
 	const neckMarker = sharpOrFlatScale.map((_, index) => {
 		if (position === 'top') {

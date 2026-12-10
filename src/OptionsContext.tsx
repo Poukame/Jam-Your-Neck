@@ -95,19 +95,17 @@ function ContextProvider({ children }: WithChildren) {
 						? {
 								...el,
 								isSelected: !isSelected,
-						  }
+							}
 						: {
 								...el,
 								isSelected: false,
-						  };
+							};
 				});
 			});
 		}
 
 		if (!isSelected) {
-			setNOTES((prev) =>
-				prev[1] === chordsSharp[1] ? chordsFlat.slice(0, 12) : chordsSharp.slice(0, 12)
-			);
+			setNOTES((prev) => (prev[1] === chordsSharp[1] ? chordsFlat.slice(0, 12) : chordsSharp.slice(0, 12)));
 		}
 	}
 
@@ -141,11 +139,11 @@ function ContextProvider({ children }: WithChildren) {
 						? {
 								...el,
 								isSelected: !isSelected,
-						  }
+							}
 						: {
 								...el,
 								isSelected: false,
-						  };
+							};
 				});
 			});
 		}
@@ -173,11 +171,11 @@ function ContextProvider({ children }: WithChildren) {
 						? {
 								...el,
 								isSelected: !isSelected,
-						  }
+							}
 						: {
 								...el,
 								isSelected: false,
-						  };
+							};
 				});
 			});
 		}
@@ -205,11 +203,11 @@ function ContextProvider({ children }: WithChildren) {
 						? {
 								...el,
 								isSelected: !isSelected,
-						  }
+							}
 						: {
 								...el,
 								isSelected: false,
-						  };
+							};
 				});
 			});
 		}
@@ -226,7 +224,7 @@ function ContextProvider({ children }: WithChildren) {
 
 	/// Metronome option
 
-	const timerID:any = useRef<NodeJS.Timer>();
+	const timerID: any = useRef<NodeJS.Timer>();
 
 	const [bpm, setBpm] = useState(90);
 	const [isPlaying, setIsPlaying] = useState(false);
@@ -285,7 +283,7 @@ function ContextProvider({ children }: WithChildren) {
 	const calculatedScale = calcScale(
 		getScale(selectedScaleType, selectedTone),
 		getSharpOrFlat(selectedNotation),
-		selectedRootNote
+		selectedRootNote,
 	);
 
 	const generatedRandomNotes = generateRandomNotes(
@@ -293,7 +291,7 @@ function ContextProvider({ children }: WithChildren) {
 		allOrCalculated,
 		duplicateOrNot,
 		selectedNotation,
-		calculatedScale
+		calculatedScale,
 	) as string[];
 
 	return (

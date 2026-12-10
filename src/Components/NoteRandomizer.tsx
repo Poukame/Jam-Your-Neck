@@ -30,7 +30,7 @@ function NoteRandomizer() {
 		allOrCalculated,
 		setAllOrCalculated,
 		generatedRandomNotes,
-		handleRefresh
+		handleRefresh,
 	} = useContext(Context);
 
 	const generatedRandomNotesHTML = generatedRandomNotes.map((el, index) => {
@@ -69,13 +69,13 @@ function NoteRandomizer() {
 				</Slider>
 			</Flex>
 
-			<RadioGroup onChange={(value:calculatedOrAll) => setAllOrCalculated(value)} value={allOrCalculated} mt='4'>
+			<RadioGroup onChange={(value: calculatedOrAll) => setAllOrCalculated(value)} value={allOrCalculated} mt='4'>
 				<Stack direction='row'>
 					<Radio value='all'>Use all notes</Radio>
 					<Radio value='calculated'>Use notes from your generated scale</Radio>
 				</Stack>
 			</RadioGroup>
-			<RadioGroup onChange={(value:duplicateOrNot) => setDuplicateOrNot(value)} value={duplicateOrNot} mt='4'>
+			<RadioGroup onChange={(value: duplicateOrNot) => setDuplicateOrNot(value)} value={duplicateOrNot} mt='4'>
 				<Stack direction='row'>
 					<Radio value='noDuplicate'>No duplicate note</Radio>
 					<Radio value='allowDuplicate'>Allow duplicate notes</Radio>
@@ -88,7 +88,7 @@ function NoteRandomizer() {
 				<StartMetronomeBtn />
 				<HStack
 					justifyContent='center'
-					_hover={{cursor:'pointer'}}
+					_hover={{ cursor: 'pointer' }}
 					mx='auto'
 					mt='8'
 					gap='4'
@@ -97,7 +97,7 @@ function NoteRandomizer() {
 					fontSize={{ base: '2xl', md: '3xl', lg: '5xl' }}
 					fontWeight='700'
 					onClick={() => handleRefresh()}
-					>
+				>
 					{generatedRandomNotesHTML}
 				</HStack>
 			</VStack>

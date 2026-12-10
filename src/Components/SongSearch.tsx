@@ -35,18 +35,12 @@ export default function SongSearch() {
 	});
 
 	const { title, artist, BPM, rootKey, searchString } = displayRoot;
-	const handleChange = (event: React.ChangeEvent<HTMLInputElement>) =>
-		setSearchQuery(event.target.value);
+	const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => setSearchQuery(event.target.value);
 
 	function handleSubmit(event: React.BaseSyntheticEvent): void {
 		event.preventDefault();
 
-		if (
-			searchQuery !== null &&
-			searchQuery !== '' &&
-			searchQuery.trim() !== '' &&
-			!/^[\W]+/gi.test(searchQuery)
-		) {
+		if (searchQuery !== null && searchQuery !== '' && searchQuery.trim() !== '' && !/^[\W]+/gi.test(searchQuery)) {
 			setDisplayRoot({ ...displayRoot, display: false });
 			setToggleSearch(!toggleSearch);
 		}
@@ -131,7 +125,7 @@ export default function SongSearch() {
 							</Flex>
 						</Box>
 					);
-				})
+				}),
 			);
 		}
 	}, [songResult]);

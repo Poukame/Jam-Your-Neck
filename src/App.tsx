@@ -30,7 +30,7 @@ import useWindowDimensions from './assets/WindowSizeHook';
 import NoteRandomizer from './Components/NoteRandomizer';
 import Metronome from './Components/Metronome';
 import { Icon } from '@iconify/react';
-import {requestWakeLock, handleVisibilityChange} from './assets/pwaPreventScreenLock' 
+import { requestWakeLock, handleVisibilityChange } from './assets/pwaPreventScreenLock';
 
 const animationKeyframes = keyframes`
   100% { opacity: 1 }
@@ -51,7 +51,13 @@ function App() {
 	return (
 		<Box p='4' maxW='97%' mx='auto'>
 			<AppHeader windowWidth={width} />
-			<Tabs isFitted variant='enclosed' colorScheme='enclosed-colored' mt='2' onChange={(index) => setTabIndex(index)}>
+			<Tabs
+				isFitted
+				variant='enclosed'
+				colorScheme='enclosed-colored'
+				mt='2'
+				onChange={(index) => setTabIndex(index)}
+			>
 				<TabList gap='4' flexWrap='wrap'>
 					<Tab color='black' _selected={{ color: 'white', bg: 'orange.300' }} bg='orange.100' flexWrap='wrap'>
 						<Icon icon='akar-icons:settings-vertical' inline={true} />
@@ -101,7 +107,13 @@ function App() {
 				<TabPanels mb='8'>
 					<TabPanel>
 						<RootNoteOption />
-						<Flex gap='8' rowGap={{ base: '2', md: '4', lg: '8' }} mb='8' alignItems='flex-end' flexWrap='wrap'>
+						<Flex
+							gap='8'
+							rowGap={{ base: '2', md: '4', lg: '8' }}
+							mb='8'
+							alignItems='flex-end'
+							flexWrap='wrap'
+						>
 							<ScaleTypeOption />
 							<ToneOption />
 							<NotationOption />
