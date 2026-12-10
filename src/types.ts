@@ -6,9 +6,6 @@ export interface IPropsNeckMarker {
 	stringNb: number;
 	position: string;
 }
-export interface IPropsHeader {
-	windowWidth: number;
-}
 export type WithChildren<T = object> = T & { children?: React.ReactNode };
 
 //Variables

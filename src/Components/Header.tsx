@@ -1,26 +1,11 @@
 import { Text, Flex, Spacer, Switch, useColorMode, Button, Tooltip } from '@chakra-ui/react';
 import { MdLightMode, MdModeNight } from 'react-icons/md';
 import { Icon } from '@iconify/react';
-import { IPropsHeader } from '../types';
+import { useInstallPrompt } from '../hooks/useInstallPrompt';
 
-export default function Header({ windowWidth }: IPropsHeader) {
+export default function Header() {
 	const { colorMode, toggleColorMode } = useColorMode();
-
-	let deferredPrompt: any;
-
-	window.addEventListener('beforeinstallprompt', (e) => {
-		deferredPrompt = e;
-	});
-
-	async function installApp() {
-		if (deferredPrompt !== null) {
-			deferredPrompt.prompt();
-			const { outcome } = await deferredPrompt.userChoice;
-			if (outcome === 'accepted') {
-				deferredPrompt = null;
-			}
-		}
-	}
+	const { canInstall, promptInstall } = useInstallPrompt();
 
 	return (
 		<Flex alignItems='center' p='4'>
@@ -30,14 +15,18 @@ export default function Header({ windowWidth }: IPropsHeader) {
 			</Text>
 			<Spacer />
 			<Flex alignItems='center' gap='4' mt='0'>
-				{windowWidth > 600 && (
+				{canInstall && (
 					<Tooltip
 						hasArrow
 						label={`This will install this app on your computer or phone and it will behave just like a regular app in its own window.
 					You can also click on your browser's menu and click on "Install Jam Your Neck"`}
 						bg='blue.400'
 					>
-						<Button mr='8' onClick={() => installApp()}>
+						<Button
+							mr='8'
+							onClick={() => void promptInstall()}
+							sx={{ '@media (max-width: 600px)': { display: 'none' } }}
+						>
 							Install App
 						</Button>
 					</Tooltip>
@@ -48,6 +37,7 @@ export default function Header({ windowWidth }: IPropsHeader) {
 					size='lg'
 					id='theme-switch'
 					colorScheme='orange'
+					isChecked={colorMode === 'dark'}
 					onChange={toggleColorMode}
 				/>
 			</Flex>

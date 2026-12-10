@@ -1,7 +1,6 @@
 import React, { useContext } from 'react';
 import { GridItem, Text } from '@chakra-ui/react';
 import { allNeckNotes } from '../assets/AllNeckNotes';
-import { nanoid } from 'nanoid';
 import { Context } from '../OptionsContext';
 import { IPropsNeckMarker } from '../types';
 
@@ -20,7 +19,7 @@ export default function NeckMarker({ stringNb, position }: IPropsNeckMarker) {
 					fontSize={{ base: '0.8rem', md: '1rem', lg: '1.1rem' }}
 					borderBottom='1px solid gray'
 					justifyContent='center'
-					key={nanoid()}
+					key={`top-${index}`}
 				>
 					<Text transform='auto' translateY='-5px' mx='auto' textAlign='center' color='gray.500'>
 						{index !== 0 ? index : ''}
@@ -32,7 +31,7 @@ export default function NeckMarker({ stringNb, position }: IPropsNeckMarker) {
 			const isDotMarker = dotMarkerPosition.some((el) => el === index);
 
 			return (
-				<GridItem w='100%' h='10' justifyContent='center' key={nanoid()}>
+				<GridItem w='100%' h='10' justifyContent='center' key={`bottom-${index}`}>
 					<Text
 						fontSize={{ base: 'xl', md: '2xl', lg: '3xl' }}
 						transform='auto'

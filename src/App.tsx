@@ -26,11 +26,10 @@ import ShowAllNotesOption from './Components/ShowAllNotesOption';
 import RootMarkerOption from './Components/RootMarkerOption';
 import SongSearch from './Components/SongSearch';
 import About from './Components/About';
-import useWindowDimensions from './assets/WindowSizeHook';
 import NoteRandomizer from './Components/NoteRandomizer';
 import Metronome from './Components/Metronome';
 import { Icon } from '@iconify/react';
-import { requestWakeLock, handleVisibilityChange } from './assets/pwaPreventScreenLock';
+import { useWakeLock } from './hooks/useWakeLock';
 
 const animationKeyframes = keyframes`
   100% { opacity: 1 }
@@ -40,17 +39,12 @@ const animationKeyframes = keyframes`
 const animation = `${animationKeyframes} 2s infinite both;`;
 
 function App() {
-	// Request a screen wake lock…
-	requestWakeLock();
-	document.addEventListener('visibilitychange', handleVisibilityChange);
-	// END OF PWA CODE
-
-	const { width } = useWindowDimensions();
+	useWakeLock();
 	const [tabIndex, setTabIndex] = useState(0);
 
 	return (
 		<Box p='4' maxW='97%' mx='auto'>
-			<AppHeader windowWidth={width} />
+			<AppHeader />
 			<Tabs
 				isFitted
 				variant='enclosed'
@@ -138,15 +132,16 @@ function App() {
 				</TabPanels>
 			</Tabs>
 			<Flex direction='column' gap='6'>
-				{width > 600 ? (
-					tabIndex !== 3 && tabIndex !== 4 && <Neck />
-				) : (
-					<Alert status='error'>
-						<AlertIcon as={motion.div} animation={animation} />
-						<AlertTitle>The screen is a bit small!</AlertTitle>
-						<AlertDescription>Please use your phone in landscape to view the guitar neck</AlertDescription>
-					</Alert>
+				{tabIndex !== 3 && tabIndex !== 4 && (
+					<Flex direction='column' gap='6' sx={{ '@media (max-width: 600px)': { display: 'none' } }}>
+						<Neck />
+					</Flex>
 				)}
+				<Alert status='error' sx={{ '@media (min-width: 601px)': { display: 'none' } }}>
+					<AlertIcon as={motion.div} animation={animation} />
+					<AlertTitle>The screen is a bit small!</AlertTitle>
+					<AlertDescription>Please use your phone in landscape to view the guitar neck</AlertDescription>
+				</Alert>
 			</Flex>
 		</Box>
 	);

@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect, useRef, Dispatch, SetStateAction } from 'react';
+import React, { createContext, useState, useEffect, useMemo, useRef, Dispatch, SetStateAction } from 'react';
 import click1 from './assets/media/click1.mp3';
 import click2 from './assets/media/click2.mp3';
 import {
@@ -49,10 +49,11 @@ const initialValue = {
 const Context = createContext(initialValue);
 
 function ContextProvider({ children }: WithChildren) {
-	const [refresh, setRefresh] = useState(true);
+	// Incremented to draw new random notes
+	const [randomDraw, setRandomDraw] = useState(0);
 
 	function handleRefresh() {
-		setRefresh(!refresh);
+		setRandomDraw((n) => n + 1);
 	}
 
 	const [NOTES, setNOTES] = useState(chordsSharp.slice(0, 12));
@@ -229,14 +230,14 @@ function ContextProvider({ children }: WithChildren) {
 	const [bpm, setBpm] = useState(90);
 	const [isPlaying, setIsPlaying] = useState(false);
 
-	let count = 0;
+	const count = useRef(0);
 	const beatsPerMeasure = 4;
 
 	function handleBPM(value: number) {
 		if (isPlaying) {
 			clearInterval(timerID.current);
-			timerID.current = setInterval(playClicks, (60 / bpm) * 1000);
-			count = 0;
+			timerID.current = setInterval(playClicks, (60 / value) * 1000);
+			count.current = 0;
 			setBpm(value);
 		} else {
 			setBpm(value);
@@ -249,6 +250,7 @@ function ContextProvider({ children }: WithChildren) {
 			setIsPlaying(false);
 		} else {
 			setIsPlaying(true);
+			count.current = 0;
 			timerID.current = setInterval(playClicks, (60 / bpm) * 1000);
 		}
 	}
@@ -256,7 +258,7 @@ function ContextProvider({ children }: WithChildren) {
 	function playClicks() {
 		const clickA = new Audio(click1);
 		const clickB = new Audio(click2);
-		if (count === 0) {
+		if (count.current === 0) {
 			clickB.currentTime = 0;
 			clickB.play();
 			setTimeout(() => {
@@ -269,7 +271,7 @@ function ContextProvider({ children }: WithChildren) {
 				clickA.pause();
 			}, 100);
 		}
-		count = (count + 1) % beatsPerMeasure;
+		count.current = (count.current + 1) % beatsPerMeasure;
 	}
 
 	/// Final Variables
@@ -286,13 +288,22 @@ function ContextProvider({ children }: WithChildren) {
 		selectedRootNote,
 	);
 
-	const generatedRandomNotes = generateRandomNotes(
-		nbNotes,
-		allOrCalculated,
-		duplicateOrNot,
-		selectedNotation,
-		calculatedScale,
-	) as string[];
+	// New notes are drawn only on click or when a randomizer option changes (not on every render).
+	// The scale only matters when the notes come from it.
+	const randomSourceScale = allOrCalculated === 'calculated' ? calculatedScale.join(',') : '';
+	const generatedRandomNotes = useMemo(
+		() =>
+			generateRandomNotes(
+				nbNotes,
+				allOrCalculated,
+				duplicateOrNot,
+				selectedNotation,
+				randomSourceScale.split(','),
+			) as string[],
+		// randomDraw has no use inside the function: changing it is what triggers a new draw
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[nbNotes, allOrCalculated, duplicateOrNot, selectedNotation, randomSourceScale, randomDraw],
+	);
 
 	return (
 		<Context.Provider

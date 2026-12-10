@@ -1,7 +1,6 @@
 import React, { useContext } from 'react';
 import { GridItem, Circle } from '@chakra-ui/react';
 import { allNeckNotes } from '../assets/AllNeckNotes';
-import { nanoid } from 'nanoid';
 import { Context } from '../OptionsContext';
 import { IPropsNotePerChord } from '../types';
 
@@ -21,7 +20,7 @@ export default function NotesPerChord({ stringNb }: IPropsNotePerChord) {
 	}
 
 	const renderStringNotes = sharpOrFlatScale.map((el, index) => {
-		const isInScale = showAll ? sharpOrFlatScale : calculatedScale.some((note) => note === el);
+		const isInScale = showAll || calculatedScale.includes(el);
 		const isRoot = showRootMarker && calculatedScale[0];
 
 		return (
@@ -31,7 +30,7 @@ export default function NotesPerChord({ stringNb }: IPropsNotePerChord) {
 				border='1px solid gray'
 				justifyContent='center'
 				sx={isBottom()}
-				key={nanoid()}
+				key={`${stringNb}-${index}`}
 			>
 				{index === 0 ? (
 					<Circle
