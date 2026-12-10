@@ -1,4 +1,4 @@
-# En-têtes HTTP appliqués par Netlify (et par `npm run preview` en local)
+# HTTP headers applied by Netlify (and by `npm run preview` locally)
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff

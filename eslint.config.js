@@ -22,8 +22,8 @@ export default tseslint.config(
 			...reactHooks.configs.recommended.rules,
 			'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
 			'@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-			// TEMPORAIRE : ces règles signalent des défauts connus (any, état muté pendant le rendu,
-			// dépendances d'effets). Ils seront corrigés aux étapes 3 à 5, puis ces règles repasseront en "error".
+			// TEMPORARY: these rules flag known issues (any, state mutated during render,
+			// effect dependencies). Once they are fixed in the upcoming refactor, switch these rules back to "error".
 			'@typescript-eslint/no-explicit-any': 'warn',
 			'react-hooks/immutability': 'warn',
 			'react-hooks/exhaustive-deps': 'warn',

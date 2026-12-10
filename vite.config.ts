@@ -11,17 +11,17 @@ export default defineConfig({
 		netlifyLocal(),
 		VitePWA({
 			manifest,
-			// Pas d'interface « nouvelle version disponible » : le nouveau service worker s'active tout de suite
+			// No "new version available" UI: the new service worker takes over right away
 			registerType: 'autoUpdate',
 			includeAssets: ['favicon.ico', 'robots.txt', 'apple-touch-icon.png'],
-			// Passer à true pour activer le service worker en développement
+			// Switch to true to enable the service worker in development
 			devOptions: {
 				enabled: false,
 			},
 			workbox: {
-				// mp3 : sons du métronome, woff/woff2 : police Nunito, pour que l'app marche hors ligne
+				// mp3: metronome clicks, woff/woff2: Nunito font, so the app fully works offline
 				globPatterns: ['**/*.{js,css,html}', '**/*.{svg,png,jpg,gif,webp}', '**/*.{mp3,woff,woff2}'],
-				// Les appels aux fonctions Netlify ne doivent jamais recevoir index.html à la place
+				// Netlify Function calls must never get index.html instead
 				navigateFallbackDenylist: [/^\/\.netlify\//],
 			},
 		}),
