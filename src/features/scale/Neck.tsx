@@ -47,7 +47,7 @@ export function Neck() {
 					{scaleType} of {scale.rootName}
 					{tone === 'Minor' ? 'm' : ' '}
 				</Text>
-				<Text color='gray.400'>Intervals: {scale.intervals}</Text>
+				<Text color='gray.500'>Intervals: {scale.intervals}</Text>
 			</HStack>
 		</>
 	);
@@ -71,7 +71,7 @@ function GuitarString({ frets, isTop, isBottom }: { frets: PitchClass[]; isTop: 
 				css={isBottom ? { borderBottom: 'none', borderRight: 'none', borderLeft: 'none' } : undefined}
 			>
 				{isVisible && (
-					<Circle {...noteCircleProps} bgColor={isOpenString ? 'gray' : isRoot ? 'red' : 'blue.500'}>
+					<Circle {...noteCircleProps} bgColor={isOpenString ? 'gray.600' : isRoot ? 'red.600' : 'blue.600'}>
 						{label(pitchClass, notation, isOpenString && isTop)}
 					</Circle>
 				)}

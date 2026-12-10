@@ -19,8 +19,9 @@ export function About() {
 					play more. I hope it can help other fellow guitarists as well. Have fun playing scales!
 				</Text>
 				<Text mb='4' fontWeight='bold'>
-					Latest Update: when you install the PWA, your screen won't lock or go into screen saver mode as long
-					as the app is open. This means you can play without your screen locking!
+					Latest Update: the metronome has been rebuilt and now stays on time on phones too. Your settings are
+					remembered between visits, and the app works offline once installed. When you install the PWA, your
+					screen won't lock as long as the app is open, so you can play without interruption!
 				</Text>
 				<HStack my='8'>
 					<FaGithub size='30' aria-hidden />

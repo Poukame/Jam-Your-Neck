@@ -1,16 +1,18 @@
 import { Alert, Box, Flex, Tabs, Text } from '@chakra-ui/react';
-import type { ReactNode } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { LuDices, LuInfo, LuSearch, LuSlidersVertical } from 'react-icons/lu';
 import { PiMetronome } from 'react-icons/pi';
-import { About } from './components/About';
 import { Header } from './components/Header';
 import { MetronomePanel } from './features/metronome/MetronomePanel';
 import { NoteRandomizer } from './features/randomizer/NoteRandomizer';
 import { Neck } from './features/scale/Neck';
 import { ScaleOptions } from './features/scale/ScaleOptions';
-import { SongSearch } from './features/song-search/SongSearch';
 import { useHashTab } from './hooks/useHashTab';
 import { useWakeLock } from './hooks/useWakeLock';
+
+// Tabs that are not shown on first load are loaded on demand
+const SongSearch = lazy(() => import('./features/song-search/SongSearch').then((m) => ({ default: m.SongSearch })));
+const About = lazy(() => import('./components/About').then((m) => ({ default: m.About })));
 
 const TABS = ['options', 'randomizer', 'metronome', 'song-key', 'about'] as const;
 type TabId = (typeof TABS)[number];
@@ -38,6 +40,7 @@ function App() {
 				onValueChange={(details) => setTab(details.value as TabId)}
 				variant='enclosed'
 				fitted
+				lazyMount
 				mt='2'
 			>
 				<Tabs.List gap='4' flexWrap='wrap' bg='transparent' p='0'>
@@ -61,7 +64,7 @@ function App() {
 				</Tabs.List>
 				{TABS.map((id) => (
 					<Tabs.Content key={id} value={id} mb='8' px='4'>
-						{TAB_DETAILS[id].content}
+						<Suspense>{TAB_DETAILS[id].content}</Suspense>
 					</Tabs.Content>
 				))}
 			</Tabs.Root>

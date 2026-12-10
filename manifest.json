@@ -1,24 +1,33 @@
 {
+	"id": "/",
 	"name": "Jam Your Neck",
 	"short_name": "Jam Your Neck",
-	"description": "Learn Guitar Scales While Having Fun",
+	"description": "Learn guitar scales while having fun: scale generator, note randomizer, metronome and song key finder",
+	"lang": "en",
+	"start_url": "/",
+	"scope": "/",
+	"display": "standalone",
 	"theme_color": "#ffffff",
+	"background_color": "#ffffff",
+	"categories": ["music", "education"],
 	"icons": [
 		{
 			"src": "pwa-192x192.png",
 			"sizes": "192x192",
-			"type": "image/png"
-		},
-		{
-			"src": "pwa-512x512.png",
-			"sizes": "512x512",
-			"type": "image/png"
+			"type": "image/png",
+			"purpose": "any"
 		},
 		{
 			"src": "pwa-512x512.png",
 			"sizes": "512x512",
 			"type": "image/png",
-			"purpose": "any maskable"
+			"purpose": "any"
+		},
+		{
+			"src": "pwa-maskable-512x512.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
 		}
 	]
 }

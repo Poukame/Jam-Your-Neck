@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { VitePWA } from 'vite-plugin-pwa';
+import { VitePWA, type ManifestOptions } from 'vite-plugin-pwa';
 import manifest from './manifest.json' with { type: 'json' };
 import { netlifyLocal } from './netlify/local-dev';
 
@@ -10,12 +10,27 @@ export default defineConfig({
 		// Keep the metronome sounds as separate files: the Web Audio metronome fetches them,
 		// and the CSP (public/_headers) does not allow fetching inlined data: URLs.
 		assetsInlineLimit: (file) => (file.endsWith('.mp3') ? false : undefined),
+		rolldownOptions: {
+			output: {
+				// Libraries change less often than the app: in their own file, they stay cached across deploys
+				advancedChunks: {
+					groups: [
+						{ name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+						{
+							name: 'chakra',
+							test: /node_modules[\\/](@chakra-ui|@ark-ui|@zag-js|@emotion|@pandacss)[\\/]/,
+						},
+					],
+				},
+			},
+		},
 	},
 	plugins: [
 		react(),
 		netlifyLocal(),
 		VitePWA({
-			manifest,
+			// JSON imports widen string literals ("standalone" becomes string)
+			manifest: manifest as Partial<ManifestOptions>,
 			// No "new version available" UI: the new service worker takes over right away
 			registerType: 'autoUpdate',
 			includeAssets: ['favicon.ico', 'robots.txt', 'apple-touch-icon.png'],

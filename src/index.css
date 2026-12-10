@@ -1,3 +1,8 @@
+/* Reserve the screen for the app, so the footer below (static HTML) doesn't jump down when React renders */
+#root {
+	min-height: 100vh;
+}
+
 /* Footer written in index.html (outside React) */
 .credits {
 	padding: 0 2rem 1.5rem;
